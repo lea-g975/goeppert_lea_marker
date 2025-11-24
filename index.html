@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="js/aframe-v1.5.0.min.js"></script>
+        <script src="js/aframe-marker-ar.js"></script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+<a-scene embedded arjs="sourceType: webcam;">
+    
+    <a-marker type="pattern" url="pattern/pattern-rehhhh.patt">
+        
+        <a-entity rotation="-90 0 0">
+
+        <a-entity id="snow"></a-entity>
+
+        <a-image 
+            src="rehe/reh_liegend1.png" 
+            position="-1.25 -1 1"
+            scale="1 1 1">
+        </a-image>
+
+        <a-image 
+            src="rehe/reh_stehend1.png" 
+            position="-1.5 -1 2"
+            scale="1 1 1"
+            animation__move="
+            property: position;
+            dir: alternate;
+            from: -1.5 -1 2;
+            to: -2 -1 2;
+            dur: 2000;
+            easing: easeInOutSine;
+            loop: true;">
+        </a-image>
+
+        <a-image 
+            src="rehe/reh_seite.png" 
+            position="0 -1 1.1"
+            scale="1 1 1"
+            animation__move="
+            property: position;
+            dir: alternate;
+            from: 0 -1 1.1;
+            to: -0.5 -1 1.1;
+            dur: 2000;
+            easing: easeInOutSine;
+            loop: true;">
+        </a-image>
+
+        <a-image 
+            src="rehe/reh_liegend2.png" 
+            position="0.5 -1 2"
+            scale="0.5 0.5 0.5">
+        </a-image>
+
+        <a-image 
+            src="assets/mond.png" 
+            position="0 1.5 1"
+            scale="0.75 0.75 0.75">
+        </a-image>
+        
+
+    </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+</a-scene>
+
+<script>
+    const targetObject = document.querySelector('#snow');
+
+    for (let i = 0; i < 100; i++) {
+        const plane = document.createElement('a-plane');
+        const size = (Math.random() * .3 + 0.03).toFixed(2);
+
+        const startX = (Math.random() - 0.5) * 8;
+        const startY = Math.random() * 6 + 2;
+        const startZ = (Math.random() - 0.5) * 8;
+
+        const endY = -10;
+
+        plane.setAttribute('width', size);
+        plane.setAttribute('height', size);
+        plane.setAttribute('position', `${startX} ${startY} ${startZ}`);
+        plane.setAttribute('material', {
+            src: 'assets/snowflake.png',
+            alphaTest: 0.5
+        });
+
+        const duration = 4000 + Math.random() * 3000;
+
+        plane.setAttribute('animation__fall', {
+            property: 'position',
+            from: `${startX} ${startY} ${startZ}`,
+            to: `${startX} ${endY} ${startZ}`,
+            dur: duration,
+            easing: 'linear',
+            loop: true
+        });
+
+        targetObject.appendChild(plane);
+    }
+</script>
+
+</body>
+</html>
